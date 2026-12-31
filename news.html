@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F8FA">
+<title>AI·이슈 자료실 | Dr. Leo Studio</title>
+<meta name="description" content="Dr. Leo Studio의 AI·이슈 자료실. AI 비서, 모델·도구, 개발·앱, 보안·정책 소식을 책 소재와 콘텐츠 참고용으로 요약·출처와 함께 정리합니다.">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --card:#FFFFFF;
+    --ink:#10233F;
+    --navy:#10233F;
+    --sage:#2B463E;
+    --sub:#4A5A6C;
+    --line:#DFE4EA;
+    --line-strong:#B9C4D2;
+    --tint:#E7EEE9;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:-0.01em;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+  :focus-visible{outline:3px solid #6E93BD;outline-offset:3px;border-radius:8px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  .wrap{width:100%;max-width:900px;margin:0 auto;padding-left:20px;padding-right:20px;}
+
+  /* ---------- header (index.html 과 같은 톤) ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,248,250,0.94);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(16,35,63,0.08);
+    padding-top:env(safe-area-inset-top);
+  }
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;}
+  .brand img{width:34px;height:34px;border-radius:9px;}
+  .brand b{font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;}
+  .nav{display:none;}
+  .nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 11px;
+    font-size:15px;color:#33455C;text-decoration:none;border-radius:10px;white-space:nowrap;
+  }
+  .nav a:hover{color:var(--ink);background:rgba(16,35,63,0.05);}
+  .nav a:active{background:rgba(16,35,63,0.09);}
+  .nav a[aria-current="page"]{color:var(--ink);font-weight:700;background:rgba(16,35,63,0.06);}
+  .nav-compact{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+    font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;background:#fff;
+  }
+  .nav-compact:active{background:#EEF1F5;}
+  @media (min-width:780px){
+    .nav{display:flex;align-items:center;gap:2px;}
+    .nav-compact{display:none;}
+  }
+
+  /* ---------- intro ---------- */
+  .intro{padding:clamp(28px,5vw,52px) 0 clamp(18px,3vw,26px);}
+  h1{font-size:clamp(28px,4.6vw,36px);font-weight:800;letter-spacing:-0.025em;line-height:1.25;margin:0;}
+  .lead{margin:12px 0 0;color:var(--sub);font-size:clamp(16px,1.9vw,17px);line-height:1.65;}
+  .notice{
+    margin:16px 0 0;padding:12px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    font-size:14.5px;line-height:1.6;color:var(--sub);
+  }
+  .notice b{color:var(--sage);font-weight:700;}
+
+  /* ---------- tools ---------- */
+  .board{padding:0 0 clamp(44px,6vw,72px);}
+  .search-box{position:relative;}
+  .search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#6B7B8C;pointer-events:none;}
+  #q{
+    width:100%;min-height:52px;
+    padding:0 16px 0 44px;
+    font-family:inherit;font-size:16.5px;letter-spacing:-0.01em;color:var(--ink);
+    background:var(--card);border:1px solid var(--line-strong);border-radius:14px;
+    -webkit-appearance:none;appearance:none;
+  }
+  #q::placeholder{color:#6B7B8C;}
+  #q:focus{outline:3px solid #6E93BD;outline-offset:2px;border-color:transparent;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .chip{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 15px;
+    font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-0.01em;
+    color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:999px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background-color .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .chip:active{background:#EEF1F5;}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .count{margin:16px 0 0;font-size:14.5px;color:var(--sub);}
+
+  /* ---------- post cards ---------- */
+  .list{display:grid;gap:14px;margin-top:14px;}
+  .post{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 20px 10px;
+  }
+  .post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .cat{
+    display:inline-flex;align-items:center;min-height:26px;padding:2px 11px;
+    font-size:13px;font-weight:700;letter-spacing:-0.01em;
+    color:var(--sage);background:var(--tint);border-radius:999px;white-space:nowrap;
+  }
+  .date{font-size:14px;color:var(--sub);white-space:nowrap;}
+  .title{margin:10px 0 0;font-size:18.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.45;}
+  .summary{margin:8px 0 0;font-size:15.5px;line-height:1.65;color:var(--sub);}
+  .post details{margin-top:12px;border-top:1px solid var(--line);}
+  .post summary{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:48px;list-style:none;cursor:pointer;
+    font-size:15px;font-weight:700;color:var(--sage);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .post summary::-webkit-details-marker{display:none;}
+  .post summary:focus-visible{outline-offset:-3px;}
+  .chev{flex:none;display:inline-block;font-size:14px;transition:transform .15s ease;}
+  .post details[open] .chev{transform:rotate(180deg);}
+  .detail{padding:2px 0 12px;}
+  .d-h{margin:14px 0 4px;font-size:14px;font-weight:700;color:var(--sage);letter-spacing:-0.01em;}
+  .detail ul{margin:0;padding-left:19px;}
+  .detail ul li{font-size:15.5px;line-height:1.65;color:var(--ink);}
+  .detail ul li + li{margin-top:4px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .tag{font-size:13px;color:var(--sub);background:#EEF1F5;border-radius:8px;padding:3px 9px;line-height:1.5;}
+  .sources{list-style:none;margin:4px 0 0;padding:0;}
+  .sources li + li{border-top:1px dashed var(--line);}
+  .sources a{
+    display:block;min-height:44px;padding:10px 0;
+    text-decoration:none;color:var(--sage);font-weight:600;font-size:15.5px;line-height:1.5;
+  }
+  .sources a:active{opacity:0.7;}
+  .sources .src-url{display:block;font-weight:400;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:2px;word-break:break-all;}
+  .basis{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);line-height:1.55;}
+  .empty{margin:18px 0 0;padding:26px 18px;text-align:center;color:var(--sub);font-size:15.5px;background:var(--card);border:1px dashed var(--line-strong);border-radius:18px;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--sub);font-size:13.5px;line-height:1.7;}
+  .foot-in{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;}
+  .foot-links a{min-height:32px;display:inline-flex;align-items:center;text-decoration:none;color:var(--sub);}
+  .foot-links a:hover{color:var(--ink);}
+  .foot-note{width:100%;margin-top:4px;color:#6B7B8C;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Dr. Leo Studio 홈으로">
+      <img src="dls-logo.png" alt="" width="34" height="34">
+      <b>Dr. Leo Studio</b>
+    </a>
+    <nav class="nav" aria-label="페이지 메뉴">
+      <a href="index.html#about">소개</a>
+      <a href="index.html#channels">채널</a>
+      <a href="index.html#books">전자책</a>
+      <a href="news.html" aria-current="page">AI·이슈 자료실</a>
+      <a href="index.html#contact">강의·명함</a>
+    </nav>
+    <a class="nav-compact" href="index.html">홈으로</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <h1>AI·이슈 자료실</h1>
+      <p class="lead">매일 밤 정리한 AI·IT·정책 소식을 날짜와 주제별로 모아 두는 곳입니다. 책 소재와 콘텐츠 참고용으로 쓰기 좋게 요약, 활용 포인트, 출처를 함께 적었습니다.</p>
+      <p class="notice"><b>책 소재·콘텐츠 참고용 정리</b> · 공식 자료와 보도 내용을 바탕으로 정리한 페이지입니다. 내용은 바뀔 수 있으니 최종 확인은 각 출처에서 해 주세요.</p>
+    </div>
+  </section>
+
+  <section class="board" aria-label="자료실 게시글">
+    <div class="wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">키워드 검색</label>
+        <input id="q" type="search" placeholder="키워드 검색 (예: 카카오, 이미지, 보안)" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="chips" role="group" aria-label="카테고리 필터" id="chips"></div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+      <div class="list" id="list"></div>
+      <p class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 키워드나 카테고리로 찾아보세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span>© 2026 Dr. Leo Studio</span>
+      <span class="foot-links">
+        <a href="index.html">홈</a>
+        <a href="index.html#books">전자책</a>
+        <a href="index.html#contact">문의·명함</a>
+        <a href="https://ctee.kr/place/drleostudio" target="_blank" rel="noopener">크티 상점</a>
+      </span>
+      <p class="foot-note">이 페이지의 문구와 콘텐츠는 AI를 활용해 제작했습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="news-data.js"></script>
+<script>
+(function(){
+  var D = (window.NEWS_DATA && window.NEWS_DATA.posts) ? window.NEWS_DATA : {posts:[], categories:["전체"], basis:"보도·공식 안내 기반 정리", updated:""};
+  var posts = D.posts.slice().sort(function(a,b){
+    if(a.date === b.date) return 0;
+    return a.date < b.date ? 1 : -1;
+  });
+  var cats = D.categories && D.categories.length ? D.categories : ["전체"];
+  var state = {cat:"전체", q:""};
+  var openIds = {};
+
+  var chipsEl = document.getElementById('chips');
+  var listEl = document.getElementById('list');
+  var qEl = document.getElementById('q');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+
+  function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g,' ').trim(); }
+  function haystack(p){
+    return norm([
+      p.title, p.summary, p.category, p.date,
+      (p.tags||[]).join(' '),
+      (p.highlights||[]).join(' '),
+      (p.points||[]).join(' '),
+      (p.sources||[]).map(function(s){ return s.label; }).join(' ')
+    ].join(' '));
+  }
+  var indexed = posts.map(function(p){ return {p:p, text:haystack(p)}; });
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+  function ul(items){
+    var u = document.createElement('ul');
+    (items||[]).forEach(function(t){ u.appendChild(el('li', '', t)); });
+    return u;
+  }
+  function hostOf(url){
+    try{ return new URL(url).hostname.replace(/^www\./,''); }catch(e){ return url; }
+  }
+
+  /* 카테고리 필터 버튼 */
+  cats.forEach(function(c){
+    var b = el('button', 'chip', c);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', c === state.cat ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      state.cat = c;
+      Array.prototype.forEach.call(chipsEl.children, function(ch){
+        ch.setAttribute('aria-pressed', ch.textContent === c ? 'true' : 'false');
+      });
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  qEl.addEventListener('input', function(){
+    state.q = qEl.value || '';
+    render();
+  });
+
+  function buildPost(p){
+    var art = el('article', 'post');
+
+    var head = el('div', 'post-head');
+    head.appendChild(el('span', 'cat', p.category));
+    var t = el('time', 'date', p.date);
+    t.setAttribute('datetime', p.date);
+    head.appendChild(t);
+    art.appendChild(head);
+
+    art.appendChild(el('h3', 'title', p.title));
+    art.appendChild(el('p', 'summary', p.summary));
+
+    var det = document.createElement('details');
+    if(openIds[p.id]) det.open = true;
+    det.addEventListener('toggle', function(){
+      if(det.open) openIds[p.id] = true; else delete openIds[p.id];
+    });
+
+    var sum = document.createElement('summary');
+    sum.appendChild(el('span', '', '핵심 요약 · 활용 포인트 · 출처 보기'));
+    sum.appendChild(el('span', 'chev', '▾'));
+    det.appendChild(sum);
+
+    var body = el('div', 'detail');
+
+    if(p.highlights && p.highlights.length){
+      body.appendChild(el('h4', 'd-h', '핵심 요약'));
+      body.appendChild(ul(p.highlights));
+    }
+    if(p.points && p.points.length){
+      body.appendChild(el('h4', 'd-h', '활용 포인트'));
+      body.appendChild(ul(p.points));
+    }
+    if(p.tags && p.tags.length){
+      var tags = el('div', 'tags');
+      p.tags.forEach(function(g){ tags.appendChild(el('span', 'tag', '#' + g)); });
+      body.appendChild(tags);
+    }
+    if(p.sources && p.sources.length){
+      body.appendChild(el('h4', 'd-h', '출처'));
+      var sl = el('ul', 'sources');
+      p.sources.forEach(function(s){
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.appendChild(document.createTextNode(s.label));
+        a.appendChild(el('span', 'src-url', hostOf(s.url)));
+        li.appendChild(a);
+        sl.appendChild(li);
+      });
+      body.appendChild(sl);
+    }
+    body.appendChild(el('p', 'basis', (D.basis || '보도·공식 안내 기반 정리') + ' · 최종 확인은 위 출처에서'));
+
+    det.appendChild(body);
+    art.appendChild(det);
+    return art;
+  }
+
+  function render(){
+    var terms = norm(state.q).split(' ').filter(Boolean);
+    var hits = indexed.filter(function(it){
+      if(state.cat !== '전체' && it.p.category !== state.cat) return false;
+      for(var i = 0; i < terms.length; i++){
+        if(it.text.indexOf(terms[i]) === -1) return false;
+      }
+      return true;
+    });
+
+    listEl.textContent = '';
+    hits.forEach(function(it){ listEl.appendChild(buildPost(it.p)); });
+
+    var filtered = (state.cat !== '전체') || terms.length > 0;
+    var stamp = D.updated ? ('최근 업데이트 ' + D.updated + ' · ') : '';
+    countEl.textContent = filtered
+      ? ('검색 결과 ' + hits.length + '건 · 전체 ' + posts.length + '건')
+      : (stamp + '전체 ' + posts.length + '건');
+    emptyEl.hidden = hits.length !== 0;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
