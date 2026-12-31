@@ -58,9 +58,10 @@
   }
   .nav a:hover{color:var(--ink);background:rgba(16,35,63,0.05);}
   .nav a:active{background:rgba(16,35,63,0.09);}
-  .nav-compact{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;background:#fff;}
-  .nav-compact:active{background:#EEF1F5;}
-  @media (min-width:680px){
+  .nav-compact{display:inline-flex;align-items:center;gap:6px;}
+  .nav-compact a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap;}
+  .nav-compact a:active{background:#EEF1F5;}
+  @media (min-width:780px){
     .nav{display:flex;align-items:center;gap:2px;}
     .nav-compact{display:none;}
   }
@@ -145,7 +146,7 @@
   .book .vol{font-size:13px;font-weight:700;color:var(--sage);}
   .book .title{font-size:17.5px;font-weight:700;letter-spacing:-0.015em;line-height:1.45;}
   .book .desc{font-size:14.5px;}
-  .book .foot{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:14.5px;color:var(--sub);}
+  .book .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:8px;font-size:14.5px;color:var(--sub);}
   .book .foot .dot{color:#9AA8B8;}
   .book .foot .go{margin-left:auto;color:var(--sage);font-weight:700;white-space:nowrap;}
   .note{margin-top:18px;color:var(--sub);font-size:14.5px;line-height:1.65;}
@@ -219,9 +220,13 @@
       <a href="#about">소개</a>
       <a href="#channels">채널</a>
       <a href="#books">전자책</a>
+      <a href="news.html">AI·이슈 자료실</a>
       <a href="#contact">강의·명함</a>
     </nav>
-    <a class="nav-compact" href="#contact">명함</a>
+    <div class="nav-compact">
+      <a href="news.html">AI 자료실</a>
+      <a href="#contact">명함</a>
+    </div>
   </div>
 </header>
 
@@ -237,6 +242,7 @@
       <div class="hero-actions">
         <a class="btn btn-dark" href="#channels">채널 둘러보기</a>
         <a class="btn btn-light" href="#books">전자책 보기</a>
+        <a class="btn btn-light" href="news.html">AI·이슈 자료실</a>
       </div>
     </div>
   </section>
@@ -334,15 +340,15 @@
           <span class="foot"><span>50쪽</span><span class="dot">·</span><span>9,000원</span><span class="go">크티에서 보기</span></span>
         </a>
 
-        <div class="card book upcoming">
+        <a class="card book" href="https://ctee.kr/item/store/149530" target="_blank" rel="noopener">
           <span class="vol">4권</span>
           <span class="title">모두의 AI 초보자 실전 사용설명서</span>
           <span class="desc">모두의 AI 3종(에이닷올·톡톡박사·이음큐브)을 큰 글씨로 안내하는 입문서</span>
-          <span class="foot"><span>116쪽</span><span class="dot">·</span><span class="kind">곧 출간 예정</span></span>
-        </div>
+          <span class="foot"><span>119쪽 PDF</span><span class="dot">·</span><span>판매중</span><span class="dot">·</span><span>12,000원</span><span class="go">크티에서 보기</span></span>
+        </a>
       </div>
 
-      <p class="note">1·2·3권은 크티에서 바로 구매할 수 있고, 크몽과 부크크에도 차례로 등록하고 있습니다. · <a href="https://ctee.kr/place/drleostudio" target="_blank" rel="noopener">크티 상점 전체 보기</a></p>
+      <p class="note">1~4권 모두 크티에서 바로 구매할 수 있고, 크몽과 부크크에도 차례로 등록하고 있습니다. · <a href="https://ctee.kr/place/drleostudio" target="_blank" rel="noopener">크티 상점 전체 보기</a></p>
     </div>
   </section>
 
@@ -408,6 +414,7 @@
     <div class="foot-in">
       <span>© 2026 Dr. Leo Studio</span>
       <span class="foot-links">
+        <a href="news.html">AI·이슈 자료실</a>
         <a href="#contact">문의·명함</a>
         <a href="https://litt.ly/drleostudio_" target="_blank" rel="noopener">리틀리</a>
         <a href="https://ctee.kr/place/drleostudio" target="_blank" rel="noopener">크티 상점</a>
