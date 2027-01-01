@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F8FA">
 <title>AI·이슈 자료실 | Dr. Leo Studio</title>
-<meta name="description" content="Dr. Leo Studio의 AI·이슈 자료실. AI 비서, 모델·도구, 개발·앱, 보안·정책 소식을 책 소재와 콘텐츠 참고용으로 요약·출처와 함께 정리합니다.">
+<meta name="description" content="Dr. Leo Studio의 AI·이슈 자료실. AI 비서, 모델·도구, 개발·앱, 보안·정책 소식과 트렌드 노트를 책 소재와 콘텐츠 참고용으로 요약·출처와 함께 정리합니다.">
 <style>
   :root{
     --bg:#F7F8FA;
@@ -341,7 +341,7 @@
       });
       body.appendChild(sl);
     }
-    body.appendChild(el('p', 'basis', (D.basis || '보도·공식 안내 기반 정리') + ' · 최종 확인은 위 출처에서'));
+    body.appendChild(el('p', 'basis', p.basis || ((D.basis || '보도·공식 안내 기반 정리') + ' · 최종 확인은 위 출처에서')));
 
     det.appendChild(body);
     art.appendChild(det);
